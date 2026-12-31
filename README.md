@@ -1,15 +1,16 @@
 # Laravel Prompt Manager
 
-[![Tests](https://github.com/prismaticoder/laravel-prompt-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/prismaticoder/laravel-prompt-manager/actions)
+[![Tests](https://github.com/thefirstjt/laravel-prompt-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/thefirstjt/laravel-prompt-manager/actions)
 [![Latest Stable Version](https://img.shields.io/packagist/v/prismaticoder/laravel-prompt-manager)](https://packagist.org/packages/prismaticoder/laravel-prompt-manager)
 [![Total Downloads](https://img.shields.io/packagist/dt/prismaticoder/laravel-prompt-manager)](https://packagist.org/packages/prismaticoder/laravel-prompt-manager)
-[![License](https://img.shields.io/github/license/prismaticoder/laravel-prompt-manager)](LICENSE)
+[![License](https://img.shields.io/github/license/thefirstjt/laravel-prompt-manager)](LICENSE)
 
 A Laravel package built for the next generation of LLM engineers — seamlessly manage, version, and test your AI prompts with the same rigor you bring to your code. Designed for developers who want to apply real software engineering principles to prompt engineering and build AI features that scale with confidence.
 
 ## Table of Contents
 
 - [Features](#features)
+- [Requirements](#requirements)
 - [Installation](#installation)
 - [Basic Usage](#basic-usage)
   - [Generating and Using Prompts](#generating-and-using-prompts)
@@ -30,6 +31,11 @@ A Laravel package built for the next generation of LLM engineers — seamlessly 
 - 🎯 Support for model-specific prompt variants
 - 🧪 Simple testing and maintenance
 - ⚡️ Fluent and intuitive API
+
+## Requirements
+
+- PHP 8.1 or higher
+- Laravel 8 or higher (tested on Laravel 10 to 13)
 
 ## Installation
 
@@ -80,11 +86,13 @@ class ProductDescriptionPrompt extends BaseLLMPrompt
 
     private function generateBasicPrompt(): string
     {
+        $features = implode("\n- ", $this->features);
+
         return <<<PROMPT
         Write a product description for {$this->productName}.
 
         Key features:
-        - " . implode("\n- ", $this->features)
+        - {$features}
         PROMPT;
     }
 }
@@ -102,7 +110,7 @@ $prompt = ProductDescriptionPrompt::make('Ergonomic Chair', [
 // Default version
 $result = $prompt->generate();
 echo $result->prompt; // The generated prompt text
-echo "Version used: {$result->version}" // v1
+echo "Version used: {$result->version}"; // v1
 echo "Token count: {$result->token_count}";
 
 // Specific version
