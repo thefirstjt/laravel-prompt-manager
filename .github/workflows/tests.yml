@@ -33,7 +33,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer update --prefer-dist --no-progress --with "orchestra/testbench:^${{ matrix.testbench }}.0"
+        run: composer update --prefer-dist --no-progress --no-blocking --with "orchestra/testbench:^${{ matrix.testbench }}.0"
 
       - name: Run Pest
         run: ./vendor/bin/pest
